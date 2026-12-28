@@ -4,9 +4,9 @@
     <uses-feature android:name="android.hardware.camera.front" android:required="false" />
     <application
         android:allowBackup="true"
-        android:icon="@drawable/ic_cam_launcher"
-        android:label="CAM"
-        android:roundIcon="@drawable/ic_cam_launcher"
+        android:icon="@drawable/b1dcd0435a4bb219eb1859e0c6ef9040"
+        android:label="Caméra Virtuelle"
+        android:roundIcon="@drawable/b1dcd0435a4bb219eb1859e0c6ef9040"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.NoActionBar">
         <activity
