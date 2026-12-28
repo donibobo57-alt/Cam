@@ -81,11 +81,11 @@ import com.google.mlkit.vision.face.FaceDetection
 import com.google.mlkit.vision.face.FaceDetectorOptions
 import java.util.concurrent.Executors
 
-private val Night = Color(0xFF090A0D)
-private val Panel = Color(0xFF14161B)
-private val PanelRaised = Color(0xFF1C2027)
-private val Accent = Color(0xFF9B8CFF)
-private val Muted = Color(0xFF969BA8)
+private val Night = Color(0xFF171715)
+private val Panel = Color(0xFF25231F)
+private val PanelRaised = Color(0xFF34312B)
+private val Accent = Color(0xFFE8C879)
+private val Muted = Color(0xFFB9B0A0)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -99,14 +99,14 @@ private fun CamTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = darkColorScheme(
             primary = Accent,
-            onPrimary = Color(0xFF100D20),
+            onPrimary = Color(0xFF252116),
             background = Night,
             onBackground = Color(0xFFF4F3F8),
             surface = Panel,
             onSurface = Color(0xFFF4F3F8),
             surfaceVariant = PanelRaised,
             onSurfaceVariant = Muted,
-            secondary = Color(0xFF7DDCC3)
+            secondary = Color(0xFFA9C3D7)
         ),
         content = content
     )
@@ -184,18 +184,18 @@ private fun CamHome() {
                     modifier = Modifier.size(44.dp).clip(RoundedCornerShape(15.dp)).background(Accent),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.Outlined.CameraAlt, contentDescription = null, tint = Color(0xFF100D20), modifier = Modifier.size(24.dp))
+                    Icon(Icons.Outlined.CameraAlt, contentDescription = null, tint = Color(0xFF252116), modifier = Modifier.size(24.dp))
                 }
                 Spacer(Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text("CAM", fontSize = 21.sp, fontWeight = FontWeight.Black, letterSpacing = 2.sp)
                     Text("STUDIO CRÉATIF", color = Muted, fontSize = 10.sp, letterSpacing = 1.8.sp)
                 }
-                Surface(shape = CircleShape, color = Color(0xFF1A302A)) {
+                Surface(shape = CircleShape, color = Color(0xFF303A42)) {
                     Row(modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Outlined.CheckCircle, contentDescription = null, tint = Color(0xFF7DDCC3), modifier = Modifier.size(14.dp))
+                        Icon(Icons.Outlined.CheckCircle, contentDescription = null, tint = Color(0xFFA9C3D7), modifier = Modifier.size(14.dp))
                         Spacer(Modifier.width(5.dp))
-                        Text("PRÊT", color = Color(0xFF7DDCC3), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                        Text("PRÊT", color = Color(0xFFA9C3D7), fontSize = 10.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -218,7 +218,7 @@ private fun CamHome() {
                     Box(
                         modifier = Modifier.fillMaxWidth().aspectRatio(4f / 3f)
                             .clip(RoundedCornerShape(18.dp))
-                            .background(Color(0xFF090B10)),
+                            .background(Color(0xFF171715)),
                         contentAlignment = Alignment.Center
                     ) {
                         val selected = avatars.getOrNull(selectedIndex)
@@ -247,7 +247,7 @@ private fun CamHome() {
                             onClick = { picker.launch("image/*") },
                             modifier = Modifier.weight(1f),
                             shape = RoundedCornerShape(14.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = Accent, contentColor = Color(0xFF100D20))
+                            colors = ButtonDefaults.buttonColors(containerColor = Accent, contentColor = Color(0xFF252116))
                         ) {
                             Icon(Icons.Outlined.AddPhotoAlternate, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(7.dp))
@@ -317,7 +317,7 @@ private fun CamHome() {
                             onClick = { selectedIndex = index; faceMode = false },
                             modifier = Modifier.size(82.dp),
                             shape = RoundedCornerShape(16.dp),
-                            colors = CardDefaults.cardColors(containerColor = if (index == selectedIndex) Color(0xFF302B49) else PanelRaised)
+                            colors = CardDefaults.cardColors(containerColor = if (index == selectedIndex) Color(0xFF4B4030) else PanelRaised)
                         ) {
                             Image(
                                 bitmap = bitmap.asImageBitmap(),
