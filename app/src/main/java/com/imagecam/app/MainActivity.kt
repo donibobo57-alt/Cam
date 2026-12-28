@@ -76,6 +76,7 @@ private fun ImageCamScreen() {
     var avatars by remember { mutableStateOf<List<Bitmap>>(emptyList()) }
     var avatarNames by remember { mutableStateOf<List<String>>(emptyList()) }
     var mode by remember { mutableStateOf("photo") }
+    var discordMode by remember { mutableStateOf(false) }
     var cameraGranted by remember {
         mutableStateOf(ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED)
     }
@@ -117,6 +118,21 @@ private fun ImageCamScreen() {
                         OutlinedButton(onClick = { mode = "photo" }) { Text("Mode photo") }
                     }
                     OutlinedButton(onClick = { picker.launch("image/*") }) { Text("Importer des images") }
+                    OutlinedButton(onClick = { discordMode = !discordMode }) {
+                        Text(if (discordMode) "Quitter mode Discord" else "Mode Discord")
+                    }
+                }
+
+                if (discordMode) {
+                    Card(modifier = Modifier.fillMaxWidth()) {
+                        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text("Présentation pour Discord", fontWeight = FontWeight.Bold)
+                            Text("1. Dans Discord, démarre un partage d’écran.")
+                            Text("2. Reviens sur ImageCam et laisse l’avatar affiché.")
+                            Text("3. Arrête le partage depuis la notification Android ou Discord.")
+                            Text("Discord recevra l’écran partagé, pas une caméra virtuelle. Le mode photo est le plus fiable ; le suivi du visage peut s’interrompre selon le téléphone.")
+                        }
+                    }
                 }
 
                 if (avatars.isNotEmpty()) {
